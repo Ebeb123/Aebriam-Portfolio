@@ -16,6 +16,7 @@
       "kind": "Mobile app",
       "slug": "budgee",
       "image": "/projects/budgee.jpg",
+      "video": "/projects/budgee-promo.mp4",
       "caseStudy": {
         "problem": "Students living on an allowance lose track of where their money goes. Most expense apps need an account and an internet connection, track spending only after the fact, and never say how much is still safe to spend on needs, wants and savings.",
         "solution": "Budgee is an offline Android budgeting app built on the 50/30/20 rule. Every peso is split into Needs, Wants and Savings, and every expense is logged against one of them, so the remaining balance for each part is always visible. All data stays on the phone: no account, no server, no internet.",
