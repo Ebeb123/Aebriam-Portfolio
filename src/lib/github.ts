@@ -22,6 +22,8 @@ export type RepoOverride = {
   shotUrl?: string;
   /** Background color behind the phone frame in mobile-app screenshots */
   shotBg?: string;
+  /** Video shown on the case-study page instead of the screenshot (file goes in public/projects) */
+  video?: string;
 };
 
 export type GithubConfig = {

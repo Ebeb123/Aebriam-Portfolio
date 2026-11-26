@@ -1,14 +1,15 @@
 {
   "username": "ebeb123",
   "topic": "portfolio",
-  "position": "before",
+  "position": "after",
   "showTopics": true,
   "order": [
     "Budgee",
     "ShuttleFlow",
     "Devices-Booking-System-DEMO",
     "Disciplinary-Action-Resolution-Tracker-DART-DEMO",
-    "MASTER-TRACKER-FOR-STUDENTS-WITH-SPECIAL-CASES-DEMO-"
+    "MASTER-TRACKER-FOR-STUDENTS-WITH-SPECIAL-CASES-DEMO-",
+    "civil-service-exam-reviewer"
   ],
   "overrides": {
     "Budgee": {
@@ -16,41 +17,62 @@
       "slug": "budgee",
       "image": "/projects/budgee.jpg",
       "caseStudy": {
-        "problem": "Students living on an allowance lose track of where it goes. Most expense apps need an account and internet, and none tell you how much is still left for needs, wants and savings.",
+        "problem": "Students living on an allowance lose track of where their money goes. Most expense apps need an account and an internet connection, track spending only after the fact, and never say how much is still safe to spend on needs, wants and savings.",
+        "solution": "Budgee is an offline Android budgeting app built on the 50/30/20 rule. Every peso is split into Needs, Wants and Savings, and every expense is logged against one of them, so the remaining balance for each part is always visible. All data stays on the phone: no account, no server, no internet.",
+        "howItWorks": [
+          "On first launch you enter your money once; the app splits it 50/30/20 into Needs, Wants and Savings.",
+          "Expenses are logged into a category in a few taps, with quick-add favourites and an Undo after every log or delete.",
+          "The dashboard updates right away: remaining balance, a Needs/Wants ring, a 14-day trend, a monthly pie and plain-language insights such as \"Food is up 24% vs this time last month\".",
+          "Bills (VECO, PLDT, MCWD and about 35 Philippine billers) get a due date; the phone reminds you a week before and on the day, and Mark as paid can log it as an expense.",
+          "Recurring expenses log themselves on their due date, and missed days are caught up.",
+          "Savings move into a priority goal with a finish-date forecast."
+        ],
         "role": "Solo developer. Planned the features, designed the screens, built the local database and tested it on Android.",
         "stack": [
           "React Native",
           "Expo Router",
-          "SQLite",
+          "SQLite (expo-sqlite)",
           "sql.js (web demo)",
           "JavaScript"
         ],
         "result": [
           "Works fully offline: no account, no server, no internet permission.",
-          "Splits every peso into Needs, Wants and Savings (50/30/20) automatically.",
-          "Also runs in the browser, so anyone can try it without installing."
+          "Money is stored as whole centavos and every change is a numbered migration, so totals stay exact and updates never wipe data.",
+          "Also runs in the browser with sample data, so anyone can try it without installing."
         ]
       },
       "shotBg": "#e5ecdd"
     },
     "ShuttleFlow": {
+      "title": "PACK - Q",
+      "description": "Queue and court manager for open-play badminton. Check players in, auto-match fair games by skill level and waiting time, run live courts with timers and track win/loss stats. Web demo you can try in the browser.",
       "kind": "Mobile app",
-      "slug": "shuttleflow",
+      "slug": "pack-q",
       "image": "/projects/shuttleflow.jpg",
+      "video": "/projects/pack-q-promo.mp4",
       "caseStudy": {
-        "problem": "Open-play badminton sessions are run from paper lists or group chats, so some players wait much longer than others and games end up lopsided.",
+        "problem": "Open-play badminton sessions are run from paper lists or group chats. The organizer has to remember who arrived first, who has played how many games and who is at what level, so some players wait much longer than others, the same people keep partnering, and games end up lopsided.",
+        "solution": "PACK - Q is a queue and court manager that runs on the organizer's phone. It keeps the waiting list, proposes fair doubles or singles matches automatically, and runs every court live, so nobody has to track turns by hand.",
+        "howItWorks": [
+          "The organizer adds players with a level: Beginner, Intermediate, Advance or Pro.",
+          "Players are ranked by priority: anyone left out of the last round first, then fewest games played, then longest wait.",
+          "For each top-priority player the app builds the fairest match: all four the same level, or two and two from neighbouring levels split into mirrored teams. Repeat partners and opponents are penalised so pairings rotate.",
+          "If no fair match exists, a player left out or waiting 20+ minutes is matched with the closest level (never more than one level away), so nobody waits forever.",
+          "A free court takes the next ready match; court timers, a short rest between games and win/loss results update the queue and leaderboard.",
+          "If someone leaves, the best waiting player of the same level takes the seat and the match keeps its place in the queue."
+        ],
         "role": "Solo developer. Designed the queue and matching rules, built the app and tested it during real sessions.",
         "stack": [
           "React Native",
-          "Expo",
+          "Expo Router",
           "TypeScript",
-          "SQLite",
-          "sql.js (web demo)"
+          "expo-file-system (on-device save)",
+          "localStorage (web demo)"
         ],
         "result": [
-          "Auto-matches doubles games by skill level and waiting time, so court time stays fair.",
+          "Auto-matches games by skill level, games played and waiting time, so court time stays fair.",
           "Live courts, the waiting queue and win/loss stats on one screen.",
-          "Runs offline on a single phone held by the organizer."
+          "Runs offline on a single phone and keeps the session if the app is closed."
         ]
       },
       "shotBg": "#ebf4cf"
@@ -62,7 +84,16 @@
       "hideTopics": true,
       "image": "/projects/device-reservation.jpg",
       "caseStudy": {
-        "problem": "Equipment was booked informally, which led to double bookings and devices that were never returned on time.",
+        "problem": "Laboratory equipment such as projectors, TVs and robotics kits was booked informally. That led to double bookings, devices that were never returned on time, and no record of who had what.",
+        "solution": "A web-based reservation and scheduling system on Google Apps Script and Google Sheets. Borrowers book from one shared calendar with the rules enforced for them, and laboratory staff approve, track and audit every request from an admin dashboard.",
+        "howItWorks": [
+          "A borrower picks a date and either a class time slot (up to 2 consecutive hours) or a custom time (up to 3 hours).",
+          "Only devices allowed in the chosen building and room are listed, with the units still free for that slot shown live; accessories can be added per device.",
+          "The booking is checked for overlaps on the server and saved as pending; the borrower and staff get confirmation emails.",
+          "Staff approve, edit or reject requests one at a time or in bulk from the dashboard, which loads in a single server call.",
+          "Approved bookings appear on the public calendar; staff mark devices returned, and time-driven triggers email overdue-return reminders.",
+          "Every login, approval, rejection and inventory change is written to an audit log, and history exports to CSV by month."
+        ],
         "role": "Sole developer. Gathered the requirements, built and deployed the system, and maintain it.",
         "stack": [
           "Google Apps Script",
@@ -85,13 +116,22 @@
       "hideTopics": true,
       "image": "/projects/records-desk.jpg",
       "caseStudy": {
-        "problem": "Records kept in plain spreadsheets made counting repeat entries, tracking follow-ups and preparing reports slow and manual.",
+        "problem": "The office kept its records in plain spreadsheets. Counting how many times the same person appeared, knowing which cases needed a follow-up meeting and compiling reports all had to be done by hand, which was slow and easy to get wrong.",
+        "solution": "A records system built for the office staff on Google Apps Script and Google Sheets. Each entry is logged once, and the system counts repeats, flags follow-ups and produces reports automatically.",
+        "howItWorks": [
+          "Staff log an entry through a web form, with supporting photos saved to Google Drive.",
+          "Every entry is stored in Google Sheets, which acts as the database.",
+          "The system counts repeat entries per person automatically and flags those that need a follow-up.",
+          "A dashboard shows entries, repeat counts and pending follow-ups in one place.",
+          "Reports are generated as PDFs in one click instead of being compiled by hand."
+        ],
         "role": "Sole developer, commissioned work. Gathered requirements with the staff, built and deployed it, and handled updates.",
         "stack": [
           "React",
           "Tailwind CSS",
           "Google Apps Script",
-          "Google Sheets"
+          "Google Sheets",
+          "Google Drive"
         ],
         "result": [
           "Entries, repeat counts and follow-ups update in one dashboard.",
@@ -112,18 +152,57 @@
       "hideTopics": true,
       "image": "/projects/case-board.jpg",
       "caseStudy": {
-        "problem": "Each case's status, required documents and review dates lived in separate files, which made missed deadlines easy.",
+        "problem": "Each case's status, required documents and review dates lived in separate files. Nobody could see at a glance which cases were missing paperwork or due for review, which made missed deadlines easy.",
+        "solution": "A single case board built on Google Apps Script and Google Sheets that keeps every case's status, document checklist and next review date together, with color-coded statuses.",
+        "howItWorks": [
+          "Staff add a case with its category, status and next review date.",
+          "Each case has a document checklist, so missing paperwork shows immediately.",
+          "Statuses are color-coded on the board, so cases that need attention stand out.",
+          "Photos and files are stored in Google Drive and linked to the case.",
+          "Others can be given view-only access to see the board without editing it."
+        ],
         "role": "Sole developer, commissioned work. Built, deployed and maintained it.",
         "stack": [
           "React",
           "Tailwind CSS",
           "Google Apps Script",
-          "Google Sheets"
+          "Google Sheets",
+          "Google Drive"
         ],
         "result": [
           "Every case's status, document checklist and next review date on one board.",
           "Shows at a glance which cases are still missing documents.",
           "No server or hosting cost: runs on Apps Script and Sheets."
+        ]
+      }
+    },
+    "civil-service-exam-reviewer": {
+      "slug": "civil-service-exam-reviewer",
+      "title": "Civil Service Exam Reviewer",
+      "kind": "Web app",
+      "hideTopics": true,
+      "image": "/projects/civil-service-exam-reviewer.jpg",
+      "caseStudy": {
+        "problem": "Civil Service Exam takers usually study from PDF reviewers. A PDF can't time a mock exam, check answers as you go or show which topics you are weakest in, so it is hard to know what to study next.",
+        "solution": "A free web app for the Professional and Sub-Professional exams with 587 questions across 18 topics, a timed mock exam and per-topic progress tracking.",
+        "howItWorks": [
+          "Practice by topic: each answer is checked right away, with an explanation and a hint for every question.",
+          "Mock exam: random questions under the real time limit (170 items in 3h10m for Professional, 165 in 2h40m for Sub-Professional); the clock survives a page refresh and the exam submits itself when time runs out.",
+          "Guesses can be flagged and reviewed before submitting.",
+          "Scores are saved per topic in the browser, and topics below 75% are flagged as weak areas.",
+          "The question bank was extracted from the reviewer PDF with a script, and a check makes sure no hint gives away a wrong answer."
+        ],
+        "role": "Solo developer. Built the app, wrote the question-extraction script and deployed it.",
+        "stack": [
+          "React",
+          "Vite",
+          "Tailwind CSS",
+          "Python (question extraction)"
+        ],
+        "result": [
+          "587 practice questions across 18 topics, free to use in the browser.",
+          "Mock exams that match the real item counts and time limits.",
+          "Weak topics flagged automatically so review time goes where it is needed."
         ]
       }
     }

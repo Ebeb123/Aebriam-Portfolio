@@ -282,6 +282,7 @@ ENV/
 
 # Large media files (customize as needed)
 *.mp4
+!public/projects/pack-q-promo.mp4
 *.mov
 *.avi
 *.mkv

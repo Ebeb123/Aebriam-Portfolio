@@ -14,6 +14,8 @@ export type ProjectPreviewData = {
 /** Short case study shown on the project's page ("At a glance"). */
 export type CaseStudy = {
   problem: string;
+  solution?: string;
+  howItWorks?: string[];
   role: string;
   stack: string[];
   result: string[];

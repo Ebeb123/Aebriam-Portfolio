@@ -17,6 +17,22 @@ const AtAGlance = ({ cs, delay }: { cs: CaseStudy; delay: number }) => (
         <div className="k">Problem</div>
         <p>{cs.problem}</p>
       </div>
+      {cs.solution && (
+        <div className="glance-row">
+          <div className="k">Solution</div>
+          <p>{cs.solution}</p>
+        </div>
+      )}
+      {cs.howItWorks && cs.howItWorks.length > 0 && (
+        <div className="glance-row">
+          <div className="k">How it works</div>
+          <ol className="glance-steps">
+            {cs.howItWorks.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+        </div>
+      )}
       <div className="glance-row">
         <div className="k">My role</div>
         <p>{cs.role}</p>
@@ -92,10 +108,16 @@ const ProjectPage = () => {
           )}
         </header>
 
-        {repoImage(repoName) && (
+        {o.video ? (
           <figure style={fadeUp(4).style} className="fade-up cs-shot">
-            <img src={repoImage(repoName)} alt={`${title} screenshot`} />
+            <video src={o.video} poster={repoImage(repoName)} controls playsInline preload="metadata" aria-label={`${title} promotional video`} />
           </figure>
+        ) : (
+          repoImage(repoName) && (
+            <figure style={fadeUp(4).style} className="fade-up cs-shot">
+              <img src={repoImage(repoName)} alt={`${title} screenshot`} />
+            </figure>
+          )
         )}
 
         <AtAGlance cs={o.caseStudy!} delay={5} />

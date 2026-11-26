@@ -352,7 +352,11 @@ body:has(.modal-backdrop) .pill-dock { display: none; }
 
 /* ---------- case study pages ---------- */
 .cs-shot { margin: 2.5rem 0 0; border: 1px solid rgb(var(--g200)); border-radius: 10px; overflow: hidden; background: rgb(var(--g100)); box-shadow: var(--shadow-lift); }
-.cs-shot img { display: block; width: 100%; height: auto; }
+.cs-shot img, .cs-shot video { display: block; width: 100%; height: auto; }
+.cs-shot video { background: #000; aspect-ratio: 16 / 9; }
+.glance-steps { display: grid; gap: 0.45rem; counter-reset: step; }
+.glance-row .glance-steps li { position: relative; padding-left: 1.75rem; counter-increment: step; }
+.glance-row .glance-steps li::before { content: counter(step, decimal-leading-zero); width: auto; height: auto; background: none; position: absolute; left: 0; top: 0.2rem; font-family: var(--font-mono); font-size: 11px; color: rgb(var(--g400)); }
 .glance { margin-top: -0.5rem; }
 .glance-row { display: grid; gap: 0.35rem; padding: 1rem 0; border-bottom: 1px solid rgb(var(--g200)); font-size: 15px; line-height: 1.7; }
 @media (min-width: 640px) { .glance-row { grid-template-columns: 8rem 1fr; gap: 1.5rem; } }
